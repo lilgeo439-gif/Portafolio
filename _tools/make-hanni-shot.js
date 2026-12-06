@@ -16,7 +16,7 @@ const imgs = [
   const composites = [];
   for (let i = 0; i < imgs.length; i++) {
     const meta = await sharp(imgs[i]).metadata();
-    // Recortar barra de Edge superior (~17%) y borde inferior/lateral mínimo
+    // Recortar barra de Edge superior (~17%) y borde inferior/lateral mï¿½nimo
     const topCrop = Math.round(meta.height * 0.17);
     const leftCrop = Math.round(meta.width * 0.01);
     const cropW = meta.width - leftCrop * 2;
@@ -24,7 +24,7 @@ const imgs = [
 
     const buf = await sharp(imgs[i])
       .extract({ left: leftCrop, top: topCrop, width: cropW, height: cropH })
-      .resize(cellW, cellH, { fit: 'cover', position: 'top' })
+      .resize(cellW, cellH, { fit: 'contain', background: '#0a0a0a' })
       .toBuffer();
 
     const col = i % 2;
