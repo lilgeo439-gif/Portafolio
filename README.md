@@ -12,7 +12,7 @@ Estudiante de Ingeniería en Informática (ITESI, Irapuato) enfocado en Backend,
 |---|---|---|
 | ![Portada](docs/screenshots/desktop-hero.webp) | ![Visor](docs/screenshots/viewer.webp) | ![Móvil](docs/screenshots/mobile.webp) |
 
-_Capturas tomadas del sitio publicado. Las imágenes de los proyectos son provisionales hasta incluir las capturas reales de cada app._
+_Capturas tomadas del sitio publicado._
 
 ## Secciones
 

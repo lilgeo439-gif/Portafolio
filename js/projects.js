@@ -118,8 +118,8 @@ window.Portfolio.projects = [
     year: '2026',
     image: 'assets/img/projects/socialsync',
     imageAlt: {
-      es: 'Captura provisional de SocialSync: panel de control, solicitudes y registro de horas de servicio social.',
-      en: 'Placeholder screenshot of SocialSync: dashboard, service requests and hours tracking.'
+      es: 'Capturas reales de SocialSync (SGAI): panel de control, solicitudes de servicio social, registro de horas y administración.',
+      en: 'Real screenshots of SocialSync (SGAI): dashboard, social service requests, hours tracking and admin panel.'
     },
     title: 'SocialSync (SGAI)',
     role: { es: 'Desarrollador · Plataforma de servicio social', en: 'Developer · Social service platform' },
