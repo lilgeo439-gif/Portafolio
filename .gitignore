@@ -2,6 +2,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
-assets/img/*-source.png
+assets/img/*-source.*
 _tools/
 
