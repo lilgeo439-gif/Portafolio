@@ -31,8 +31,8 @@ window.Portfolio.projects = [
         { name: 'SQL Server', note: { es: '8 entidades relacionales', en: '8 relational entities' } }
       ],
       archNote: {
-        es: 'Arquitectura desacoplada: el frontend solo conoce la API por HTTP/JSON. Los comprobantes de compra salen por SMTP desde el backend.',
-        en: 'Decoupled architecture: the frontend only knows the API over HTTP/JSON. Purchase receipts are sent via SMTP from the backend.'
+        es: 'Arquitectura desacoplada cliente-servidor: el frontend solo conoce la API por HTTP/JSON, con soporte en red local (LAN) para ventas desde dispositivos móviles. Los comprobantes salen por SMTP desde el backend.',
+        en: 'Decoupled client-server architecture: the frontend only knows the API over HTTP/JSON, with local network (LAN) support for sales from mobile devices. Receipts are sent via SMTP from the backend.'
       },
       challenges: [
         {
@@ -61,6 +61,59 @@ window.Portfolio.projects = [
     }
   },
   {
+    id: 'tanks',
+    year: '2026',
+    image: 'assets/img/projects/tanks',
+    imageAlt: {
+      es: 'Captura provisional de TANKS!: arena con bloques y varios tanques de distintos jugadores.',
+      en: 'Placeholder screenshot of TANKS!: arena with blocks and several tanks from different players.'
+    },
+    title: { es: 'TANKS! Multijugador en Red', en: 'TANKS! Networked Multiplayer' },
+    role: { es: 'Desarrollador · Juego en tiempo real', en: 'Developer · Real-time game' },
+    problem: {
+      es: 'Convertir un prototipo web de un solo jugador en un juego donde varias personas, desde navegadores distintos, comparten la misma partida.',
+      en: 'Turn a single-player web prototype into a game where several people, from different browsers, share the same match.'
+    },
+    stack: ['JavaScript', 'Node.js', 'WebSockets', 'Cloudflare Workers', 'Durable Objects', 'HTML5'],
+    repo: 'https://github.com/lilgeo439-gif/TANKS',
+    demo: null,
+    detail: {
+      architecture: [
+        { name: { es: 'Clientes (navegador)', en: 'Clients (browser)' }, note: { es: 'Envían acciones: mover, girar, apuntar y disparar', en: 'Send actions: move, turn, aim and shoot' } },
+        { name: 'WebSocket /ws', note: { es: 'Salas independientes identificadas por código', en: 'Independent rooms identified by a code' } },
+        { name: { es: 'Servidor Node.js o Cloudflare Worker', en: 'Node.js server or Cloudflare Worker' }, note: { es: 'HTTP estático + relé de mensajes (Durable Object RoomHub)', en: 'Static HTTP + message relay (RoomHub Durable Object)' } },
+        { name: { es: 'Host autoritativo', en: 'Authoritative host' }, note: { es: 'Simula física, bloques y rondas; difunde el estado a todos', en: 'Simulates physics, blocks and rounds; broadcasts state to everyone' } }
+      ],
+      archNote: {
+        es: 'Topología en estrella con host autoritativo: solo el anfitrión simula; los clientes mandan entradas y reciben el estado de la partida.',
+        en: 'Star topology with an authoritative host: only the host simulates; clients send inputs and receive the match state.'
+      },
+      challenges: [
+        {
+          es: 'Bug en la base: una constante inexistente (TURN_RESPONSE) producía NaN en la posición del tanque desde el primer tick. Se definió la constante y se validó la entrada angular.',
+          en: 'Bug in the base code: a missing constant (TURN_RESPONSE) produced NaN in the tank position from the first tick. The constant was defined and angular input is now validated.'
+        },
+        {
+          es: 'Consistencia entre jugadores: un disparo aparece una sola vez aunque se retransmita el mismo mensaje, y quien entra a media partida recibe el mapa vigente con los bloques ya rotos.',
+          en: 'Consistency across players: a shot appears only once even if the same message is retransmitted, and late joiners receive the current map with already-destroyed blocks.'
+        },
+        {
+          es: 'Salas aisladas: dos salas no se interfieren, un segundo anfitrión recibe HOST_EXISTS y, si el anfitrión sale, los clientes reciben aviso y regresan al menú.',
+          en: 'Isolated rooms: rooms never interfere, a second host gets HOST_EXISTS and, if the host leaves, clients are notified and return to the menu.'
+        },
+        {
+          es: 'Servidor WebSocket (RFC 6455) escrito solo con módulos nativos de Node.js, sin instalar paquetes.',
+          en: 'WebSocket server (RFC 6455) written with only native Node.js modules, no packages installed.'
+        }
+      ],
+      metrics: [
+        { value: '6/6', label: { es: 'escenarios multijugador aprobados (npm test)', en: 'multiplayer scenarios passing (npm test)' } },
+        { value: '0', label: { es: 'dependencias externas en el servidor', en: 'external server dependencies' } },
+        { value: '4', label: { es: 'formas de acceso: misma PC, LAN, Cloudflare Tunnel y Workers', en: 'ways to play: same PC, LAN, Cloudflare Tunnel and Workers' } }
+      ]
+    }
+  },
+  {
     id: 'socialsync',
     year: '2026',
     image: 'assets/img/projects/socialsync',
@@ -75,7 +128,7 @@ window.Portfolio.projects = [
       en: 'ITESI social service needed to manage exams and track records from a single system.'
     },
     stack: ['PHP 8', 'MVC', 'MySQL', 'PDO', 'Bootstrap 5', 'AJAX'],
-    repo: 'https://github.com/lilgeo439-gif/socialsync',
+    repo: null,
     demo: null,
     detail: {
       architecture: [
@@ -113,7 +166,7 @@ window.Portfolio.projects = [
       en: 'Store and look up contacts from the phone, without depending on the internet.'
     },
     stack: ['C#', '.NET MAUI', 'SQLite'],
-    repo: 'https://github.com/lilgeo439-gif/agenda-maui',
+    repo: null,
     demo: null,
     detail: {
       architecture: [
@@ -130,43 +183,6 @@ window.Portfolio.projects = [
       ],
       metrics: [
         { value: '1', label: { es: 'código base, varias plataformas', en: 'codebase, multiple platforms' } }
-      ]
-    }
-  },
-  {
-    id: 'infra-ad',
-    year: '2026',
-    image: 'assets/img/projects/infra-ad',
-    imageAlt: {
-      es: 'Diagrama provisional de red: un servidor central conectado a tres equipos cliente.',
-      en: 'Placeholder network diagram: a central server connected to three client machines.'
-    },
-    title: { es: 'Infraestructura de Red Corporativa', en: 'Corporate Network Infrastructure' },
-    role: { es: 'Administrador de servidor · Windows Server 2022', en: 'Server administrator · Windows Server 2022' },
-    problem: {
-      es: 'Habilitar el trabajo en red y el control de accesos para varios usuarios de una organización.',
-      en: 'Enable networked work and access control for several users of an organization.'
-    },
-    stack: ['Windows Server 2022', 'Active Directory', 'GPO', 'Ubuntu Server', 'VirtualBox'],
-    repo: 'https://github.com/lilgeo439-gif/infraestructura-ad',
-    demo: null,
-    detail: {
-      architecture: [
-        { name: 'Windows Server 2022', note: { es: 'Controlador de dominio', en: 'Domain controller' } },
-        { name: 'AD DS', note: { es: 'Usuarios y equipos', en: 'Users and computers' } },
-        { name: 'GPO', note: { es: 'Políticas y restricciones', en: 'Policies and restrictions' } },
-        { name: 'Clientes', note: { es: 'Direccionamiento IP', en: 'IP addressing' } }
-      ],
-      archNote: {
-        es: 'Entorno virtualizado con VirtualBox: un servidor administra identidades, políticas y direccionamiento.',
-        en: 'Virtualized environment with VirtualBox: one server manages identities, policies and addressing.'
-      },
-      challenges: [
-        { es: 'Configurar AD DS, políticas de grupo y direccionamiento IP para controlar accesos de múltiples usuarios.', en: 'Configure AD DS, group policies and IP addressing to control access for multiple users.' }
-      ],
-      metrics: [
-        { value: 'AD DS', label: { es: 'dominio administrado', en: 'managed domain' } },
-        { value: 'GPO', label: { es: 'políticas aplicadas', en: 'policies applied' } }
       ]
     }
   }

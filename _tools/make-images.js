@@ -9,7 +9,7 @@ const items = [
   { id: 'hanni-fashion', title: 'Hanni Fashion Clothing', sub: 'ASP.NET Core · React · SQL Server', layout: 'store' },
   { id: 'socialsync', title: 'SocialSync (SGAI)', sub: 'PHP 8 MVC · MySQL · Bootstrap 5', layout: 'dash' },
   { id: 'agenda-maui', title: 'Agenda Móvil', sub: '.NET MAUI · SQLite', layout: 'phone' },
-  { id: 'infra-ad', title: 'Red corporativa', sub: 'Windows Server 2022 · AD DS · GPO', layout: 'net' },
+  { id: 'tanks', title: 'TANKS! Multijugador', sub: 'Node.js · WebSockets · Cloudflare Workers', layout: 'game' },
 ];
 
 const R = '#ed1c24', B = '#0a0a0a', C = '#f3ead8';
@@ -44,6 +44,14 @@ function body(layout) {
       s += `<rect x="${x}" y="230" width="240" height="440" rx="26" fill="none" stroke="${C}" stroke-opacity=".7" stroke-width="2"/>`;
       for (let r = 0; r < 5; r++) s += `<circle cx="${x + 40}" cy="${290 + r * 68}" r="16" fill="none" stroke="${R}"/><rect x="${x + 70}" y="${280 + r * 68}" width="120" height="9" fill="${C}" fill-opacity=".7"/><rect x="${x + 70}" y="${298 + r * 68}" width="70" height="7" fill="${C}" fill-opacity=".3"/>`;
     }
+    return s;
+  }
+  if (layout === 'game') {
+    let s = '';
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 12; c++) if ((r * 7 + c * 3) % 5 === 0) s += `<rect x="${90 + c * 85}" y="${250 + r * 85}" width="70" height="70" fill="none" stroke="${C}" stroke-opacity=".45"/>`;
+    [[250, 330, R], [700, 500, C], [950, 300, C]].forEach(function (t) {
+      s += `<rect x="${t[0] - 28}" y="${t[1] - 22}" width="56" height="44" fill="${B}" stroke="${t[2]}" stroke-width="3"/><rect x="${t[0]}" y="${t[1] - 5}" width="50" height="10" fill="${t[2]}"/>`;
+    });
     return s;
   }
   // net

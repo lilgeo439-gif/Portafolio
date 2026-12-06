@@ -51,7 +51,7 @@
     var chain = P.el('ol', { class: 'arch' });
     d.architecture.forEach(function (layer) {
       chain.appendChild(P.el('li', { class: 'arch__node' }, [
-        P.el('strong', { text: layer.name }),
+        P.el('strong', { text: P.tr(layer.name) }),
         P.el('span', { text: P.tr(layer.note) })
       ]));
     });
