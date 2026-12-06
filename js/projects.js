@@ -65,8 +65,8 @@ window.Portfolio.projects = [
     year: '2026',
     image: 'assets/img/projects/tanks',
     imageAlt: {
-      es: 'Captura provisional de TANKS!: arena con bloques y varios tanques de distintos jugadores.',
-      en: 'Placeholder screenshot of TANKS!: arena with blocks and several tanks from different players.'
+      es: 'Captura real de TANKS! Multijugador en producción (Cloudflare Workers): arena 2D con bloques, marcador y conexión WebSocket activa.',
+      en: 'Real screenshot of TANKS! Multiplayer live on Cloudflare Workers: 2D arena with blocks, scoreboard and active WebSocket connection.'
     },
     title: { es: 'TANKS! Multijugador en Red', en: 'TANKS! Networked Multiplayer' },
     role: { es: 'Desarrollador · Juego en tiempo real', en: 'Developer · Real-time game' },
@@ -76,7 +76,7 @@ window.Portfolio.projects = [
     },
     stack: ['JavaScript', 'Node.js', 'WebSockets', 'Cloudflare Workers', 'Durable Objects', 'HTML5'],
     repo: 'https://github.com/lilgeo439-gif/TANKS',
-    demo: null,
+    demo: 'https://tanks.lilgeo439.workers.dev',
     detail: {
       architecture: [
         { name: { es: 'Clientes (navegador)', en: 'Clients (browser)' }, note: { es: 'Envían acciones: mover, girar, apuntar y disparar', en: 'Send actions: move, turn, aim and shoot' } },
