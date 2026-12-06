@@ -4,11 +4,22 @@
   var nav = document.getElementById('site-nav');
   if (!toggle || !nav) return;
 
+  var label = toggle.querySelector('span');
+  var CLOSE = { es: 'Cerrar', en: 'Close' };
+  var MENU = { es: 'Menú', en: 'Menu' };
+
+  function setLabel() {
+    var open = toggle.getAttribute('aria-expanded') === 'true';
+    label.textContent = (open ? CLOSE : MENU)[window.Portfolio.lang];
+  }
+
   function setOpen(open) {
     nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
+    setLabel();
   }
+  window.Portfolio.onLang(setLabel);
 
   toggle.addEventListener('click', function () {
     setOpen(toggle.getAttribute('aria-expanded') !== 'true');

@@ -6,6 +6,11 @@
 
   var EN = {
     'rail.mid': 'Portfolio',
+    'attr.brand': 'Jorge Domínguez, home',
+    'attr.nav': 'Main',
+    'attr.social': 'Social links',
+    'attr.mail': 'Email',
+    'attr.heroalt': 'Illustration of a figure in a leather jacket with an old monitor for a head, a red eye on the screen, and cables, gears and a server in the torso.',
     'nav.skip': 'Skip to content',
     'nav.menu': 'Menu',
     'nav.home': 'Home',
@@ -70,6 +75,13 @@
     node.dataset.es = node.innerHTML;
   });
 
+  // Atributos traducibles (aria-label, alt): data-i18n-attr="atributo:clave"
+  var attrNodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n-attr]'));
+  attrNodes.forEach(function (node) {
+    var parts = node.getAttribute('data-i18n-attr').split(':');
+    node.dataset.attrEs = node.getAttribute(parts[0]);
+  });
+
   var META_DESC = {
     es: 'Portafolio de Jorge Leonardo Domínguez Cisneros: desarrollo Backend y Full Stack con C# .NET, React y SQL Server, e infraestructura TI. ITESI, Irapuato.',
     en: 'Portfolio of Jorge Leonardo Domínguez Cisneros: Backend and Full Stack development with C# .NET, React and SQL Server, plus IT infrastructure. ITESI, Irapuato, Mexico.'
@@ -95,6 +107,10 @@
       var key = node.getAttribute('data-i18n');
       if (lang === 'es') node.innerHTML = node.dataset.es;
       else if (EN[key]) setText(node, EN[key]);
+    });
+    attrNodes.forEach(function (node) {
+      var parts = node.getAttribute('data-i18n-attr').split(':');
+      node.setAttribute(parts[0], lang === 'es' ? node.dataset.attrEs : EN[parts[1]]);
     });
     document.title = TITLE[lang];
     document.querySelector('meta[name="description"]').setAttribute('content', META_DESC[lang]);
