@@ -508,3 +508,97 @@ body:has(dialog[open]) {
     max-width: 52rem;
   }
 }
+
+/* Contacto y formulario ----------------------------------------------------- */
+.contact {
+  background:
+    radial-gradient(80% 60% at 100% 100%, rgba(237, 28, 36, 0.3), transparent 70%),
+    var(--black);
+}
+
+.contact__inner {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.contact__links {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.contact__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-style: italic;
+  font-size: var(--step-1);
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--red);
+  background: rgba(20, 20, 20, 0.85);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-style: italic;
+  color: var(--red);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(243, 234, 216, 0.4);
+  border-radius: var(--radius);
+  background: var(--black);
+  color: var(--bone);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--yellow);
+  outline-offset: 1px;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px var(--red);
+}
+
+.field__error {
+  min-height: 1.2em;
+  font-size: var(--step--1);
+  font-style: italic;
+  color: #ff6b6b;
+}
+
+.form .btn {
+  justify-self: start;
+}
+
+.form__status {
+  min-height: 1.4em;
+  font-style: italic;
+  color: var(--yellow);
+}
+
+@media (min-width: 900px) {
+  .contact__inner {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}

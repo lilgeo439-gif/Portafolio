@@ -201,6 +201,43 @@
         </ol>
       </div>
     </section>
+
+    <!-- CONTACTO ========================================================== -->
+    <section id="contacto" class="contact" aria-labelledby="contact-title">
+      <div class="section__inner contact__inner">
+        <div>
+          <header class="section__head">
+            <h2 id="contact-title" class="section__title" data-i18n="contact.title">Contacto</h2>
+            <p class="section__lead" data-i18n="contact.lead">¿Tienes una vacante, un proyecto o una idea? Escríbeme: respondo en menos de 48 horas.</p>
+          </header>
+          <ul class="contact__links">
+            <li><a href="mailto:lilgeo439@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> lilgeo439@gmail.com</a></li>
+            <li><a href="https://github.com/lilgeo439-gif" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> github.com/lilgeo439-gif</a></li>
+            <li><a href="https://www.linkedin.com/in/TU-USUARIO" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> linkedin.com/in/TU-USUARIO</a></li>
+          </ul>
+        </div>
+
+        <form id="contact-form" class="form" novalidate>
+          <div class="field">
+            <label for="f-name" data-i18n="contact.name">Nombre</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="e-name">
+            <p id="e-name" class="field__error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-email" data-i18n="contact.email">Correo electrónico</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+            <p id="e-email" class="field__error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-message" data-i18n="contact.message">Mensaje</label>
+            <textarea id="f-message" name="message" rows="5" required minlength="10" maxlength="1000" aria-describedby="e-message"></textarea>
+            <p id="e-message" class="field__error" role="alert"></p>
+          </div>
+          <button class="btn btn--solid" type="submit" data-i18n="contact.send">Enviar mensaje</button>
+          <p id="form-status" class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -220,5 +257,6 @@
   <script src="js/projects-view.js" defer></script>
   <script src="js/modal.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/contact.js" defer></script>
 </body>
 </html>
