@@ -21,7 +21,7 @@ window.Portfolio.projects = [
       en: 'A boutique needed to sell online and at the counter, control inventory and produce reports without scattered spreadsheets.'
     },
     stack: ['C#', 'ASP.NET Core', 'Entity Framework Core', 'SQL Server', 'React', 'Vite', 'JWT', 'BCrypt', 'SMTP'],
-    repo: 'https://github.com/lilgeo439-gif/hanni-fashion-clothing',
+    repo: 'https://github.com/lilgeo439-gif/BoutiqueProyect',
     demo: null,
     detail: {
       architecture: [
