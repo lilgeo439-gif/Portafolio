@@ -5,6 +5,7 @@
   var STORAGE_KEY = 'portfolio-lang';
 
   var EN = {
+    'rail.mid': 'Portfolio',
     'nav.skip': 'Skip to content',
     'nav.menu': 'Menu',
     'nav.home': 'Home',
@@ -74,6 +75,11 @@
     en: 'Portfolio of Jorge Leonardo Domínguez Cisneros: Backend and Full Stack development with C# .NET, React and SQL Server, plus IT infrastructure. ITESI, Irapuato, Mexico.'
   };
 
+  var TITLE = {
+    es: 'Jorge Leonardo Domínguez · Desarrollador Full Stack',
+    en: 'Jorge Leonardo Domínguez · Full Stack Developer'
+  };
+
   function setText(node, text) {
     node.textContent = '';
     text.split('\n').forEach(function (line, i) {
@@ -90,6 +96,7 @@
       if (lang === 'es') node.innerHTML = node.dataset.es;
       else if (EN[key]) setText(node, EN[key]);
     });
+    document.title = TITLE[lang];
     document.querySelector('meta[name="description"]').setAttribute('content', META_DESC[lang]);
     Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (btn) {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang') === lang));

@@ -106,7 +106,7 @@ window.Portfolio.projects = [
       es: 'Captura provisional de la Agenda Móvil: lista de contactos en dos pantallas de teléfono.',
       en: 'Placeholder screenshot of the Mobile Agenda: contact list on two phone screens.'
     },
-    title: 'Agenda Móvil Multiplataforma',
+    title: { es: 'Agenda Móvil Multiplataforma', en: 'Cross-platform Mobile Agenda' },
     role: { es: 'Desarrollador · App móvil', en: 'Developer · Mobile app' },
     problem: {
       es: 'Guardar y consultar contactos desde el teléfono, sin depender de internet.',

@@ -31,8 +31,8 @@ function body(layout) {
     <rect x="440" y="240" width="320" height="150" fill="none" stroke="${C}" stroke-opacity=".5"/>
     <rect x="790" y="240" width="320" height="150" fill="none" stroke="${C}" stroke-opacity=".5"/>`;
     for (let i = 0; i < 9; i++) {
-      const h = 40 + ((i * 53) % 110);
-      s += `<rect x="${120 + i * 40}" y="${380 - h}" width="24" height="${h}" fill="${R}" fill-opacity=".85"/>`;
+      const h = 40 + ((i * 53) % 100);
+      s += `<rect x="${118 + i * 32}" y="${380 - h}" width="20" height="${h}" fill="${R}" fill-opacity=".85"/>`;
     }
     for (let r = 0; r < 5; r++) s += `<rect x="90" y="${430 + r * 40}" width="1020" height="24" fill="none" stroke="${C}" stroke-opacity=".3"/>`;
     return s;

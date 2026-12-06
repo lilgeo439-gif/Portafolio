@@ -25,22 +25,36 @@
     }
   });
 
-  // Resalta en el menú la sección que está en pantalla.
+  // Resalta en el menú la última sección cuyo borde superior ya pasó el 40 % de la pantalla.
   var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
-  if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        links.forEach(function (link) {
-          if (link.getAttribute('href') === '#' + entry.target.id) link.setAttribute('aria-current', 'true');
-          else link.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
+  var sections = links.map(function (link) {
+    return document.querySelector(link.getAttribute('href'));
+  });
+  var ticking = false;
 
-    links.forEach(function (link) {
-      var section = document.querySelector(link.getAttribute('href'));
-      if (section) observer.observe(section);
+  function updateActive() {
+    ticking = false;
+    var line = window.innerHeight * 0.4;
+    var active = 0;
+    sections.forEach(function (section, i) {
+      if (section && section.getBoundingClientRect().top <= line) active = i;
+    });
+    // Al final de la página, la última sección queda activa.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      active = sections.length - 1;
+    }
+    links.forEach(function (link, i) {
+      if (i === active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
     });
   }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateActive);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateActive);
+  updateActive();
 })();

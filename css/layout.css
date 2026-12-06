@@ -12,7 +12,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.6rem 1rem;
-  background: linear-gradient(to bottom, rgba(10, 10, 10, 0.92), rgba(10, 10, 10, 0));
+  background: rgba(10, 10, 10, 0.94);
+  border-bottom: 1px solid rgba(237, 28, 36, 0.35);
 }
 
 .brand {
@@ -209,7 +210,10 @@ main > section {
 }
 
 .hero__art img {
-  filter: drop-shadow(0 0 40px rgba(237, 28, 36, 0.35));
+  /* El negro de la ilustracion se funde con el fondo rojo (sin caja visible) */
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
 }
 
 /* Pie -------------------------------------------------------------------- */
@@ -243,6 +247,7 @@ main > section {
   .site-header {
     padding: 1rem 2rem 1rem calc(var(--rail) + 1.5rem);
     background: none;
+    border-bottom: 0;
     pointer-events: none;
   }
 
@@ -343,10 +348,6 @@ main > section {
   }
 
   main > section {
-    padding-inline: 3rem;
-  }
-
-  .hero__inner {
-    padding-right: 8rem;
+    padding-inline: 3rem 8rem; /* deja libre la columna fija de navegacion/redes */
   }
 }
