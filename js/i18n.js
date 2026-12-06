@@ -47,7 +47,7 @@
     'path.edu.text': 'Focus areas: Web Development, Mobile Development, Databases, Networks and Electronics.',
     'path.proj.when': 'Fall 2026',
     'path.proj.title': 'Institutional and academic projects',
-    'path.proj.text': 'Social-service exam management system (SocialSync), POS and web store (Hanni Fashion Clothing), a mobile agenda with .NET MAUI and the networked multiplayer game TANKS!.',
+    'path.proj.text': 'Social-service management, requests and attendance platform (SocialSync), POS and web store (Hanni Fashion Clothing), a mobile agenda with .NET MAUI and the networked multiplayer game TANKS!.',
     'path.lead.when': 'University projects',
     'path.lead.title': 'Technical team leadership',
     'path.lead.where': 'Web development · ITESI',

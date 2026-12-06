@@ -118,36 +118,47 @@ window.Portfolio.projects = [
     year: '2026',
     image: 'assets/img/projects/socialsync',
     imageAlt: {
-      es: 'Captura provisional de SocialSync: tablero con gráficas y tabla de registros.',
-      en: 'Placeholder screenshot of SocialSync: dashboard with charts and a records table.'
+      es: 'Captura provisional de SocialSync: panel de control, solicitudes y registro de horas de servicio social.',
+      en: 'Placeholder screenshot of SocialSync: dashboard, service requests and hours tracking.'
     },
     title: 'SocialSync (SGAI)',
-    role: { es: 'Desarrollador · Sistema web institucional', en: 'Developer · Institutional web system' },
+    role: { es: 'Desarrollador · Plataforma de servicio social', en: 'Developer · Social service platform' },
     problem: {
-      es: 'El servicio social del ITESI necesitaba gestionar exámenes y dar seguimiento a los registros desde un solo sistema.',
-      en: 'ITESI social service needed to manage exams and track records from a single system.'
+      es: 'Digitalizar las solicitudes de servicio social, el registro de horas trabajadas y la validación de expedientes sin depender de formatos en papel.',
+      en: 'Digitize social service applications, worked-hours logging and admin approval workflows without relying on paper forms.'
     },
-    stack: ['PHP 8', 'MVC', 'MySQL', 'PDO', 'Bootstrap 5', 'AJAX'],
+    stack: ['PHP 8', 'PDO', 'SQLite', 'Tailwind CSS', 'Fetch API', 'JSON', 'CSRF / XSS'],
     repo: null,
     demo: null,
     detail: {
       architecture: [
-        { name: 'Vistas', note: { es: 'HTML + Bootstrap 5 + AJAX', en: 'HTML + Bootstrap 5 + AJAX' } },
-        { name: 'Controladores', note: { es: 'Patrón MVC en PHP 8', en: 'MVC pattern in PHP 8' } },
-        { name: 'Modelos (PDO)', note: { es: 'Consultas preparadas', en: 'Prepared statements' } },
-        { name: 'MySQL', note: { es: 'Registros y exámenes', en: 'Records and exams' } }
+        { name: { es: 'Interfaz (Tailwind CSS + Fetch)', en: 'UI (Tailwind CSS + Fetch)' }, note: { es: 'Dashboard, solicitudes, asistencias y panel admin', en: 'Dashboard, requests, attendance log and admin panel' } },
+        { name: { es: 'Backend PHP 8 + API JSON', en: 'PHP 8 Backend + JSON API' }, note: { es: 'Sesiones por rol (admin / estudiante) y endpoint asíncrono api_asistencia.php', en: 'Role-based sessions (admin / student) and async endpoint api_asistencia.php' } },
+        { name: 'PDO + Seguridad', note: { es: 'Consultas preparadas, password_hash, tokens CSRF y sanitización XSS', en: 'Prepared statements, password_hash, CSRF tokens and XSS sanitization' } },
+        { name: 'SQLite', note: { es: '3 tablas relacionales: users, service_requests y attendances', en: '3 relational tables: users, service_requests and attendances' } }
       ],
       archNote: {
-        es: 'Separación en capas con el patrón MVC; el acceso a datos pasa siempre por PDO.',
-        en: 'Layered with the MVC pattern; data access always goes through PDO.'
+        es: 'Aplicación web en PHP 8 con base de datos SQLite autoconfigurable, control de acceso por roles y registro asíncrono de jornadas vía Fetch + JSON.',
+        en: 'PHP 8 web application with self-initializing SQLite database, role-based access control and asynchronous attendance logging via Fetch + JSON.'
       },
       challenges: [
-        { es: 'Conexión segura a la base de datos con PDO y consultas preparadas.', en: 'Secure database connection with PDO and prepared statements.' },
-        { es: 'Tableros con gráficas para el seguimiento de registros.', en: 'Dashboards with charts to track records.' }
+        {
+          es: 'Registro asíncrono de horas: api_asistencia.php valida rango de horas (1–12 h), inserta en SQLite vía PDO y devuelve el total acumulado en JSON sin recargar la página.',
+          en: 'Async hours logging: api_asistencia.php validates hour ranges (1–12 h), writes to SQLite via PDO and returns the updated total in JSON without page reloads.'
+        },
+        {
+          es: 'Seguridad desde la base: generación y verificación de tokens CSRF (hash_equals), sanitización contra XSS y contraseñas cifradas con password_hash.',
+          en: 'Built-in security: CSRF token generation and verification (hash_equals), XSS input sanitization and password_hash authentication.'
+        },
+        {
+          es: 'Flujo de validación por rol: los estudiantes envían solicitudes y registran asistencias, mientras el rol admin aprueba o rechaza solicitudes desde admin_solicitudes.php.',
+          en: 'Role-based approval workflow: students submit requests and log hours, while admins approve or reject requests in admin_solicitudes.php.'
+        }
       ],
       metrics: [
-        { value: 'MVC', label: { es: 'arquitectura en capas', en: 'layered architecture' } },
-        { value: 'PDO', label: { es: 'acceso a datos seguro', en: 'secure data access' } }
+        { value: '3', label: { es: 'tablas relacionales en SQLite', en: 'relational SQLite tables' } },
+        { value: '2', label: { es: 'roles (estudiante y admin)', en: 'roles (student and admin)' } },
+        { value: '6', label: { es: 'módulos y endpoints PHP', en: 'PHP modules and endpoints' } }
       ]
     }
   },
