@@ -11,8 +11,8 @@ window.Portfolio.projects = [
     year: '2026',
     image: 'assets/img/projects/hanni-fashion',
     imageAlt: {
-      es: 'Captura provisional de Hanni Fashion Clothing: catálogo de productos con tarjetas y precios.',
-      en: 'Placeholder screenshot of Hanni Fashion Clothing: product catalog with cards and prices.'
+      es: 'Capturas reales de Hanni Fashion Clothing: portada de la tienda, catálogo de prendas, panel de administración con gráficas y módulo de tickets.',
+      en: 'Real screenshots of Hanni Fashion Clothing: storefront, product catalog, admin dashboard with charts and tickets module.'
     },
     title: 'Hanni Fashion Clothing',
     role: { es: 'Full Stack · POS y tienda web', en: 'Full Stack · POS and web store' },
