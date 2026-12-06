@@ -120,9 +120,18 @@
     <p>© 2026 Jorge Leonardo Domínguez Cisneros.<br><span data-i18n="footer.rights">Hecho a mano con HTML, CSS y JavaScript.</span></p>
   </footer>
 
+  <!-- Visor de proyecto (galería a pantalla completa) -->
+  <dialog id="project-dialog" class="viewer" aria-labelledby="viewer-title">
+    <button class="viewer__btn viewer__close" type="button" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-close"/></svg></button>
+    <button class="viewer__btn viewer__nav viewer__nav--prev" type="button" data-nav="-1" aria-label="Proyecto anterior"><svg viewBox="0 0 24 48"><use href="#i-prev"/></svg></button>
+    <button class="viewer__btn viewer__nav viewer__nav--next" type="button" data-nav="1" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 48"><use href="#i-next"/></svg></button>
+    <article class="viewer__sheet"></article>
+  </dialog>
+
   <script src="js/core.js" defer></script>
   <script src="js/projects.js" defer></script>
   <script src="js/projects-view.js" defer></script>
+  <script src="js/modal.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
