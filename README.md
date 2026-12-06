@@ -3,8 +3,8 @@
 Portafolio web profesional individual: carta de presentación técnica para reclutadores y clientes.
 Estudiante de Ingeniería en Informática (ITESI, Irapuato) enfocado en Backend, Full Stack e infraestructura TI.
 
-> **Sitio publicado:** `https://lilgeo439-gif.github.io/portafolio/` _(actualizar tras el despliegue)_
-> **Repositorio:** `https://github.com/lilgeo439-gif/portafolio`
+> **Sitio publicado:** `https://lilgeo439-gif.github.io/Portafolio/` _(actualizar tras el despliegue)_
+> **Repositorio:** `https://github.com/lilgeo439-gif/Portafolio`
 
 ## Capturas de pantalla
 
@@ -88,7 +88,7 @@ npx http-server . -p 8080
 
 ## Despliegue (GitHub Pages)
 
-1. Crea el repositorio público y súbelo: `git remote add origin <url>` → `git push -u origin main`.
+1. Crea el repositorio público y súbelo: `git remote add origin https://github.com/lilgeo439-gif/Portafolio.git` → `git push -u origin main`.
 2. En _Settings → Pages_ elige la rama `main` y la carpeta `/ (root)`.
 
 ## Licencia
