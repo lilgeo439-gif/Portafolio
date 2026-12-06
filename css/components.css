@@ -1,0 +1,54 @@
+/* ==========================================================================
+   components.css · Botones, iconos, tarjetas, modal-galería, formularios
+   ========================================================================== */
+
+.icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: none;
+}
+
+.social .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Botones: bloques rojos como en la referencia QOTSA ---------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.5rem;
+  border: 1px solid var(--red);
+  border-radius: var(--radius);
+  font-style: italic;
+  font-size: var(--step-0);
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.btn--solid {
+  background: var(--red);
+  color: #fff;
+}
+
+.btn--solid:hover {
+  background: #fff;
+  color: var(--red);
+}
+
+.btn--line {
+  background: transparent;
+  color: var(--bone);
+}
+
+.btn--line:hover {
+  background: var(--red);
+  color: #fff;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
