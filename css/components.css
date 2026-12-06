@@ -419,3 +419,92 @@ body:has(dialog[open]) {
     padding-bottom: 3rem;
   }
 }
+
+/* Stack y habilidades ------------------------------------------------------ */
+.stack {
+  background: var(--ink);
+  border-block: 1px solid rgba(237, 28, 36, 0.35);
+}
+
+.skill-grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.skill {
+  padding: var(--space-3);
+  border: 1px solid rgba(243, 234, 216, 0.25);
+  background: var(--black);
+}
+
+.skill h3 {
+  margin-bottom: 1rem;
+  font-size: var(--step-1);
+  color: var(--red);
+}
+
+@media (min-width: 700px) {
+  .skill-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .skill-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Trayectoria: línea de tiempo --------------------------------------------- */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--red);
+}
+
+.timeline > li {
+  position: relative;
+}
+
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  left: calc(-1.5rem - 7px);
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  background: var(--black);
+}
+
+.timeline__item {
+  padding: var(--space-2) var(--space-3);
+  background: var(--ink);
+  border: 1px solid rgba(243, 234, 216, 0.15);
+}
+
+.timeline__when {
+  font-style: italic;
+  font-size: var(--step--1);
+  color: var(--red);
+}
+
+.timeline__item h3 {
+  margin: 0.2rem 0;
+  font-size: var(--step-2);
+}
+
+.timeline__where {
+  margin-bottom: 0.5rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .timeline {
+    max-width: 52rem;
+  }
+}
