@@ -167,33 +167,47 @@ window.Portfolio.projects = [
     year: '2026',
     image: 'assets/img/projects/agenda-maui',
     imageAlt: {
-      es: 'Captura provisional de la Agenda Móvil: lista de contactos en dos pantallas de teléfono.',
-      en: 'Placeholder screenshot of the Mobile Agenda: contact list on two phone screens.'
+      es: 'Captura provisional de la Agenda Móvil: pantalla de acceso y gestión de contactos en .NET MAUI.',
+      en: 'Placeholder screenshot of the Mobile Agenda: login and contact management in .NET MAUI.'
     },
     title: { es: 'Agenda Móvil Multiplataforma', en: 'Cross-platform Mobile Agenda' },
-    role: { es: 'Desarrollador · App móvil', en: 'Developer · Mobile app' },
+    role: { es: 'Desarrollador · App móvil .NET MAUI + API REST', en: 'Developer · .NET MAUI mobile app + REST API' },
     problem: {
-      es: 'Guardar y consultar contactos desde el teléfono, sin depender de internet.',
-      en: 'Store and look up contacts from the phone, without depending on the internet.'
+      es: 'Consultar y registrar contactos desde una app móvil multiplataforma conectada a una API segura con autenticación por token y respaldo local.',
+      en: 'Look up and register contacts from a cross-platform mobile app connected to a secure token-authenticated API with local storage.'
     },
-    stack: ['C#', '.NET MAUI', 'SQLite'],
+    stack: ['C#', '.NET MAUI', 'ASP.NET Core', 'EF Core', 'MariaDB', 'SQLite', 'Bearer Auth', 'Swagger'],
     repo: null,
     demo: null,
     detail: {
       architecture: [
-        { name: 'XAML / MAUI', note: { es: 'Interfaz multiplataforma', en: 'Cross-platform UI' } },
-        { name: 'C#', note: { es: 'Lógica de la aplicación', en: 'Application logic' } },
-        { name: 'SQLite', note: { es: 'Almacenamiento local', en: 'Local storage' } }
+        { name: { es: 'App .NET MAUI (XAML + C#)', en: '.NET MAUI App (XAML + C#)' }, note: { es: 'Login, agenda de contactos y almacenamiento de token en SecureStorage', en: 'Login, contacts agenda and token storage in SecureStorage' } },
+        { name: 'AuthTokenHandler', note: { es: 'DelegatingHandler que inyecta Authorization: Bearer en cada petición HTTP', en: 'DelegatingHandler injecting Authorization: Bearer on every HTTP request' } },
+        { name: { es: 'API REST ASP.NET Core', en: 'ASP.NET Core REST API' }, note: { es: 'AuthController, ContactosController, Rate Limiter y Swagger', en: 'AuthController, ContactosController, Rate Limiter and Swagger' } },
+        { name: 'EF Core + MariaDB / SQLite', note: { es: 'Migraciones en MariaDB (AppUser, AuthSession, Contact) y datos locales SQLite', en: 'MariaDB migrations (AppUser, AuthSession, Contact) and local SQLite data' } }
       ],
       archNote: {
-        es: 'Aplicación de inicio a fin con almacenamiento local: los datos viven en el dispositivo.',
-        en: 'End-to-end app with local storage: data lives on the device.'
+        es: 'Solución cliente-servidor en .NET: app móvil multiplataforma comunicada por HTTP con API REST en ASP.NET Core y migraciones EF Core.',
+        en: 'Client-server .NET solution: cross-platform mobile app communicating over HTTP with an ASP.NET Core REST API and EF Core migrations.'
       },
       challenges: [
-        { es: 'Primera app móvil completa con .NET MAUI y persistencia local en SQLite.', en: 'First complete mobile app with .NET MAUI and local SQLite persistence.' }
+        {
+          es: 'Autenticación móvil segura: AuthTokenHandler recupera el token desde SecureStorage.Default y lo adjunta automáticamente en cada llamada protegida.',
+          en: 'Secure mobile auth: AuthTokenHandler reads the token from SecureStorage.Default and attaches it automatically to protected calls.'
+        },
+        {
+          es: 'Protección de endpoints: Rate Limiting de ventana fija (10 peticiones/minuto por IP) en autenticación y validación de sesión en ContactosController.',
+          en: 'Endpoint protection: fixed-window Rate Limiting (10 req/min per IP) on auth endpoints and session validation in ContactosController.'
+        },
+        {
+          es: 'Migración de SQL Server a MariaDB con EF Core y conexión desde emulador Android (10.0.2.2:5000) con botón de diagnóstico de base de datos.',
+          en: 'Migrated EF Core schema from SQL Server to MariaDB and wired Android emulator connectivity (10.0.2.2:5000) with a built-in DB health check.'
+        }
       ],
       metrics: [
-        { value: '1', label: { es: 'código base, varias plataformas', en: 'codebase, multiple platforms' } }
+        { value: '2', label: { es: 'proyectos .NET (App MAUI + API)', en: '.NET projects (MAUI App + API)' } },
+        { value: '10/min', label: { es: 'límite anti-fuerza bruta en auth', en: 'rate limit on auth endpoints' } },
+        { value: '2', label: { es: 'motores: MariaDB + SQLite local', en: 'engines: MariaDB + local SQLite' } }
       ]
     }
   }
