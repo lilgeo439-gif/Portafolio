@@ -167,8 +167,8 @@ window.Portfolio.projects = [
     year: '2026',
     image: 'assets/img/projects/agenda-maui',
     imageAlt: {
-      es: 'Captura provisional de la Agenda Móvil: pantalla de acceso y gestión de contactos en .NET MAUI.',
-      en: 'Placeholder screenshot of the Mobile Agenda: login and contact management in .NET MAUI.'
+      es: 'Capturas reales de Agenda Móvil en Android: menú principal, registro de contacto con fotografía y lista de contactos.',
+      en: 'Real screenshots of the Mobile Agenda app on Android: main menu, contact form with photo capture and contact list.'
     },
     title: { es: 'Agenda Móvil Multiplataforma', en: 'Cross-platform Mobile Agenda' },
     role: { es: 'Desarrollador · App móvil .NET MAUI + API REST', en: 'Developer · .NET MAUI mobile app + REST API' },
