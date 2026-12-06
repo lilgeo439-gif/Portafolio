@@ -3,7 +3,7 @@
 Portafolio web profesional individual: carta de presentación técnica para reclutadores y clientes.
 Estudiante de Ingeniería en Informática (ITESI, Irapuato) enfocado en Backend, Full Stack e infraestructura TI.
 
-> **Sitio publicado:** `https://lilgeo439-gif.github.io/Portafolio/` _(actualizar tras el despliegue)_
+> **Sitio publicado:** `https://lilgeo439-gif.github.io/Portafolio/` 
 > **Repositorio:** `https://github.com/lilgeo439-gif/Portafolio`
 
 ## Capturas de pantalla
@@ -12,7 +12,7 @@ Estudiante de Ingeniería en Informática (ITESI, Irapuato) enfocado en Backend,
 |---|---|---|
 | ![Portada](docs/screenshots/desktop-hero.webp) | ![Visor](docs/screenshots/viewer.webp) | ![Móvil](docs/screenshots/mobile.webp) |
 
-_(Las capturas se agregan en `docs/screenshots/` una vez publicado el sitio.)_
+_Capturas tomadas del sitio publicado. Las imágenes de los proyectos son provisionales hasta incluir las capturas reales de cada app._
 
 ## Secciones
 
