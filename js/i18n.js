@@ -18,6 +18,7 @@
     'nav.stack': 'Stack',
     'nav.path': 'Background',
     'nav.contact': 'Contact',
+    'nav.team': 'Team',
 
     'hero.eyebrow': 'Portfolio · Irapuato, Mexico',
     'hero.role': 'Backend / Full Stack Developer · Computer Engineering',
